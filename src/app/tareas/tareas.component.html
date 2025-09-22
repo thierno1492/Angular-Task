@@ -1,0 +1,16 @@
+<section id="tareas">
+<header>
+  <h1>Tareas de {{nombre}}</h1>
+  <menu>
+    <button>Agregar Tarea Nueva</button>
+  </menu>
+</header>
+<ul>
+  @for (tarea of tareasUsuario; track tarea.id) {
+<li>
+    <app-tarea />
+  </li>
+  }
+
+</ul>
+</section>

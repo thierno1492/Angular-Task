@@ -1,12 +1,25 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { EncabezadoComponent } from "./encabezado/encabezado.component";
+import { UsuarioComponent } from "./usuario/usuario.component";
+import { USUARIOS_FALSOS } from './usuario/usuarios-falsos';
+import { TareasComponent } from './tareas/tareas.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [EncabezadoComponent, UsuarioComponent,TareasComponent],
+  standalone: true,
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
 export class AppComponent {
-  title = 'primera-app-proyecto';
+  usuario = USUARIOS_FALSOS
+  idUsuarioSeleccionado ?:  string;
+
+  get usuarioSelecionado(){
+    return this.usuario.find((u) => u.id === this.idUsuarioSeleccionado)!;
+  }
+
+  alSelecionarUsuario(id:string){
+    this.idUsuarioSeleccionado = id;
+  }
 }
