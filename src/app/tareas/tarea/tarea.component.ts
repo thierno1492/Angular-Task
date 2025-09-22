@@ -1,5 +1,13 @@
-import { Component } from '@angular/core';
+import { Component,Input } from '@angular/core';
+type Tarea ={
 
+    id: string;
+    idUsuario:string
+    titulo:string
+    resumen:string
+    expira:string
+
+}
 @Component({
   selector: 'app-tarea',
   imports: [],
@@ -7,5 +15,5 @@ import { Component } from '@angular/core';
   styleUrl: './tarea.component.css'
 })
 export class TareaComponent {
-
+@Input({required:true}) tarea ?: Tarea ;
 }

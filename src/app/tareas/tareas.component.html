@@ -8,7 +8,7 @@
 <ul>
   @for (tarea of tareasUsuario; track tarea.id) {
 <li>
-    <app-tarea />
+    <app-tarea  [tarea]="tarea" />
   </li>
   }
 

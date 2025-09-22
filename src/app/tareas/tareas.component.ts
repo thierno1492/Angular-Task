@@ -10,7 +10,7 @@ import { TareaComponent } from "./tarea/tarea.component";
 })
 export class TareasComponent {
 @Input()nombre ?: string;
-@Input({required:true})idUsuario !: string;
+@Input({required:true})idUsuario ?: string;
 tareasFalses = [
   {
     id: 't1',
