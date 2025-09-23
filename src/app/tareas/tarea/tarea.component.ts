@@ -1,13 +1,5 @@
 import { Component,Input } from '@angular/core';
-type Tarea ={
-
-    id: string;
-    idUsuario:string
-    titulo:string
-    resumen:string
-    expira:string
-
-}
+import {type Tarea } from './tarea.model';
 @Component({
   selector: 'app-tarea',
   imports: [],

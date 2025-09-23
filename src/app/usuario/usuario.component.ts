@@ -1,16 +1,7 @@
 import { Component,EventEmitter,Input,input,Output } from '@angular/core';
+import { type Usuario } from './usuario.model';
 
-/* type Usuario ={
-    id: string;
-    nombre: string;
-    avatar: string;
-} */
 
-    interface Usuario  {
-    id: string;
-    nombre: string;
-    avatar: string;
-  };
 
 @Component({
   selector: 'app-usuario',
@@ -25,6 +16,7 @@ export class UsuarioComponent {
   @Input({required: true}) id !: string */
   @Input({required:true}) usuario !: Usuario;
   @Output() selection = new EventEmitter<string>();
+  @Input({required:true}) seleccionado ?: boolean;
 
   // Usa @Input() si trabajas en proyectos anteriores a Angular 16.
 // Usa input() si trabajas en Angular moderno y quieres aprovechar signals.

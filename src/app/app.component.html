@@ -3,7 +3,10 @@
   <ul id="usuarios">
     @for (user of usuario; track user.id) {
     <li>
-      <app-usuario [usuario]="user" (selection)="alSelecionarUsuario($event)" />
+      <app-usuario
+        [usuario]="user"
+        [seleccionado]="user.id === idUsuarioSeleccionado"
+       (selection)="alSelecionarUsuario($event)" />
     </li>
     }
 
