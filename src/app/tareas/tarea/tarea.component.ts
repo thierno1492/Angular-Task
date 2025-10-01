@@ -1,9 +1,11 @@
 import { Component,Input ,EventEmitter, Output} from '@angular/core';
 import {type Tarea } from './tarea.model';
+import { TarjetaComponent } from "../../compartida/tarjeta/tarjeta.component";
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-tarea',
-  imports: [],
+  imports: [TarjetaComponent, DatePipe],
   templateUrl: './tarea.component.html',
   styleUrl: './tarea.component.css'
 })

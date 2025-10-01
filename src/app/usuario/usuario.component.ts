@@ -1,12 +1,13 @@
 import { Component,EventEmitter,Input,input,Output } from '@angular/core';
 import { type Usuario } from './usuario.model';
+import { TarjetaComponent } from "../compartida/tarjeta/tarjeta.component";
 
 
 
 @Component({
   selector: 'app-usuario',
   standalone: true,
-  imports: [],
+  imports: [TarjetaComponent],
   templateUrl: './usuario.component.html',
   styleUrl: './usuario.component.css'
 })
