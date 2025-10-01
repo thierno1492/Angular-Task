@@ -1,16 +1,19 @@
 import { Component,Input } from '@angular/core';
 import { TareaComponent } from "./tarea/tarea.component";
+import { TareanuavaComponent } from "./tareanuava/tareanuava.component";
+import { NuevaTareaInfo } from './tarea/tarea.model';
 
 @Component({
   selector: 'app-tareas',
   standalone: true,
-  imports: [TareaComponent],
+  imports: [TareaComponent, TareanuavaComponent],
   templateUrl: './tareas.component.html',
   styleUrl: './tareas.component.css'
 })
 export class TareasComponent {
 @Input()nombre ?: string;
 @Input({required:true})idUsuario ?: string;
+estaAgranadotareaNueva = false;
 tareasFalses = [
   {
     id: 't1',
@@ -37,4 +40,28 @@ tareasFalses = [
 get tareasUsuario(){
   return this.tareasFalses.filter((tarea) =>  tarea.idUsuario   === this.idUsuario );
 }
+
+alCompletarTarea(id:string){
+this.tareasFalses = this.tareasFalses.filter((tarea) => tarea.id !== id);
 }
+alIniciarNuevaTarea(){
+  this.estaAgranadotareaNueva = true;
+
+}
+alCancellarTarea(){
+  this.estaAgranadotareaNueva = false;
+}
+
+
+alAgregartarea(infonTareaNueva: NuevaTareaInfo){
+  this.tareasFalses.push({
+    id: Math.random().toString(),
+    idUsuario: this.idUsuario!,
+    titulo: infonTareaNueva.titulo,
+    resumen: infonTareaNueva.resumen,
+    expira: infonTareaNueva.fecha
+  })
+  this.estaAgranadotareaNueva = false;
+}
+}
+
