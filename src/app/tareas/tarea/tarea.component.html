@@ -1,8 +1,8 @@
 <app-tarjeta >
 <article>
-  <h2>{{tarea?.titulo}}</h2>
+  <h2>{{tarea.titulo}}</h2>
   <time datetime="">{{tarea?.expira | date: 'fullDate'}}</time>
-  <p>{{tarea?.resumen}}</p>
+  <p>{{tarea.resumen}}</p>
   <P class="acciones">
     <button (click)="alCompletarTarea()">COMPLETAR</button>
   </P>

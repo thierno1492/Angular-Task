@@ -1,6 +1,7 @@
-import { Component,EventEmitter,Output,Input } from '@angular/core';
+import { Component,EventEmitter,Output,Input, inject } from '@angular/core';
 import { NuevaTareaInfo, type Tarea } from '../tarea/tarea.model';
 import { FormsModule } from '@angular/forms';
+import { TareaService } from '../tarea/tareas.services';
 @Component({
   selector: 'app-tareanuava',
   imports: [FormsModule],
@@ -9,25 +10,28 @@ import { FormsModule } from '@angular/forms';
 })
 export class TareanuavaComponent {
   @Input() tarea ?: Tarea;
-@Output() cancelar = new EventEmitter<void>();
-@Output() agregar = new EventEmitter<NuevaTareaInfo>();
+  @Input({required:true}) idUsuario!:string;
+@Output() cerrar = new EventEmitter<void>();
+
 /* alCrearNuevaTarea() {
   this.nuevaTarea.emit();
 } */
+
+  private tareaService = inject(TareaService);
 
   tituloIngresado  = '';
   resumenIngresado = '';
   fechaIngresado = '';
 
   alcancelar(){
-this.cancelar.emit();
+this.cerrar.emit();
   }
   alEnviar(){
-    this.agregar.emit({
-      titulo: this.tituloIngresado,
-      resumen: this.resumenIngresado,
-      fecha: this.fechaIngresado
-    });
-
+   this.tareaService.aregarTarea({
+    titulo: this.tituloIngresado,
+    resumen: this.resumenIngresado,
+    fecha: this.fechaIngresado
+   },this.idUsuario);
+this.cerrar.emit();
   }
 }
